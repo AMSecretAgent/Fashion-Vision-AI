@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 780" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#4B5563"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="1180" height="780" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="1180" height="64" fill="url(#hdr)"/>
+  <text x="590" y="40" text-anchor="middle" fill="#FFFFFF" font-size="26" font-weight="bold">FashionVision AI — System Architecture</text>
+
+  <!-- Layer labels -->
+  <text x="30" y="110" font-size="13" fill="#9CA3AF" font-weight="bold">INPUT LAYER</text>
+  <text x="30" y="215" font-size="13" fill="#9CA3AF" font-weight="bold">MODEL LAYER (pretrained)</text>
+  <text x="30" y="445" font-size="13" fill="#9CA3AF" font-weight="bold">INTELLIGENCE LAYER</text>
+  <text x="30" y="650" font-size="13" fill="#9CA3AF" font-weight="bold">PRESENTATION LAYER</text>
+
+  <!-- Input row -->
+  <rect x="140" y="90" width="200" height="70" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+  <text x="240" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#4C1D95">User Upload</text>
+  <text x="240" y="141" text-anchor="middle" font-size="12" fill="#6D28D9">JPG · JPEG · PNG</text>
+
+  <rect x="420" y="90" width="260" height="70" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+  <text x="550" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#4C1D95">Preprocessing</text>
+  <text x="550" y="134" text-anchor="middle" font-size="12" fill="#6D28D9">RGB convert → resize 224×224</text>
+  <text x="550" y="150" text-anchor="middle" font-size="12" fill="#6D28D9">normalize → tensor</text>
+
+  <rect x="800" y="90" width="240" height="70" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="920" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#92400E">Fashion Gallery</text>
+  <text x="920" y="134" text-anchor="middle" font-size="12" fill="#B45309">DeepFashion / Fashion Product</text>
+  <text x="920" y="150" text-anchor="middle" font-size="12" fill="#B45309">Images Dataset (local samples)</text>
+
+  <line x1="340" y1="125" x2="415" y2="125" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Model row -->
+  <rect x="90" y="230" width="300" height="150" rx="12" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="240" y="258" text-anchor="middle" font-size="16" font-weight="bold" fill="#1E3A8A">CLIP · ViT-B/32</text>
+  <text x="240" y="280" text-anchor="middle" font-size="12" fill="#1D4ED8">Image encoder → 512-d embedding</text>
+  <text x="240" y="298" text-anchor="middle" font-size="12" fill="#1D4ED8">Text encoder → label prompts</text>
+  <text x="240" y="322" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">Zero-shot attributes:</text>
+  <text x="240" y="340" text-anchor="middle" font-size="12" fill="#1D4ED8">category · style · color · fabric</text>
+  <text x="240" y="358" text-anchor="middle" font-size="12" fill="#1D4ED8">formality · season · occasion</text>
+
+  <rect x="440" y="230" width="300" height="150" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+  <text x="590" y="258" text-anchor="middle" font-size="16" font-weight="bold" fill="#14532D">BLIP · base</text>
+  <text x="590" y="280" text-anchor="middle" font-size="12" fill="#15803D">ViT encoder + text decoder</text>
+  <text x="590" y="302" text-anchor="middle" font-size="12" fill="#15803D">Prompted beam-search captioning</text>
+  <text x="590" y="330" text-anchor="middle" font-size="12" font-weight="bold" fill="#14532D">Output:</text>
+  <text x="590" y="348" text-anchor="middle" font-size="12" fill="#15803D">natural-language fashion</text>
+  <text x="590" y="364" text-anchor="middle" font-size="12" fill="#15803D">description</text>
+
+  <rect x="790" y="230" width="300" height="150" rx="12" fill="#FCE7F3" stroke="#DB2777" stroke-width="2"/>
+  <text x="940" y="258" text-anchor="middle" font-size="16" font-weight="bold" fill="#831843">ResNet50 / EfficientNet</text>
+  <text x="940" y="280" text-anchor="middle" font-size="12" fill="#BE185D">ImageNet weights · frozen backbone</text>
+  <text x="940" y="298" text-anchor="middle" font-size="12" fill="#BE185D">new classification head (transfer</text>
+  <text x="940" y="314" text-anchor="middle" font-size="12" fill="#BE185D">learning — no training from scratch)</text>
+  <text x="940" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#831843">Output:</text>
+  <text x="940" y="360" text-anchor="middle" font-size="12" fill="#BE185D">CNN baseline category + features</text>
+
+  <line x1="500" y1="160" x2="270" y2="225" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="550" y1="160" x2="580" y2="225" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="620" y1="160" x2="900" y2="225" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="920" y1="160" x2="920" y2="192" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="990" y="185" font-size="11" fill="#B45309">offline: build_database.py</text>
+  <line x1="920" y1="196" x2="300" y2="240" stroke="#B45309" stroke-width="2" stroke-dasharray="5 4"/>
+
+  <!-- Intelligence row -->
+  <rect x="90" y="460" width="300" height="120" rx="12" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="240" y="488" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Similarity Search Engine</text>
+  <text x="240" y="510" text-anchor="middle" font-size="12" fill="#374151">cosine(q, gallery) = E · q</text>
+  <text x="240" y="528" text-anchor="middle" font-size="12" fill="#374151">Top-5 retrieval + scores</text>
+  <text x="240" y="546" text-anchor="middle" font-size="12" fill="#374151">embeddings.npz index</text>
+
+  <rect x="440" y="460" width="300" height="120" rx="12" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="590" y="488" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Recommendation Engine</text>
+  <text x="590" y="510" text-anchor="middle" font-size="12" fill="#374151">attributes × stylist rules</text>
+  <text x="590" y="528" text-anchor="middle" font-size="12" fill="#374151">accessories + outfit completion</text>
+  <text x="590" y="546" text-anchor="middle" font-size="12" fill="#374151">with natural-language reasoning</text>
+
+  <rect x="790" y="460" width="300" height="120" rx="12" fill="#F3F4F6" stroke="#4B5563" stroke-width="2"/>
+  <text x="940" y="488" text-anchor="middle" font-size="15" font-weight="bold" fill="#111827">Evaluation Module</text>
+  <text x="940" y="510" text-anchor="middle" font-size="12" fill="#374151">classification confidence</text>
+  <text x="940" y="528" text-anchor="middle" font-size="12" fill="#374151">similarity score analysis</text>
+  <text x="940" y="546" text-anchor="middle" font-size="12" fill="#374151">Top-K retrieval accuracy + graphs</text>
+
+  <line x1="240" y1="380" x2="240" y2="455" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="280" y1="380" x2="540" y2="455" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="590" y1="380" x2="590" y2="455" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="940" y1="380" x2="940" y2="455" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- UI -->
+  <rect x="190" y="640" width="800" height="110" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="3"/>
+  <text x="590" y="672" text-anchor="middle" font-size="17" font-weight="bold" fill="#4C1D95">Streamlit Web Application</text>
+  <text x="590" y="698" text-anchor="middle" font-size="12.5" fill="#5B21B6">① Upload  ·  ② Clothing Analysis  ·  ③ AI Description  ·  ④ Accessory Recommendations</text>
+  <text x="590" y="720" text-anchor="middle" font-size="12.5" fill="#5B21B6">⑤ Outfit Suggestions  ·  ⑥ Similar-Items Gallery  ·  ⑦ Insights &amp; Evaluation Charts</text>
+
+  <line x1="240" y1="580" x2="380" y2="635" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="590" y1="580" x2="590" y2="635" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="940" y1="580" x2="800" y2="635" stroke="#4B5563" stroke-width="2" marker-end="url(#arr)"/>
+</svg>

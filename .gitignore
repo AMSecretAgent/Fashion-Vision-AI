@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Raw dataset dumps
+fashion_raw/
+*.zip
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Node (report generation tooling)
+node_modules/
+package*.json
