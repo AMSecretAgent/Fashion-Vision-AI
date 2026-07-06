@@ -34,7 +34,6 @@ git push -u origin main
 1. Create a free account at https://huggingface.co → **New Space**.
 2. Space name: `fashionvision-ai` · SDK: **Streamlit** · Hardware: **CPU basic (free)**.
 3. Push this repo to the Space (or use "Import from GitHub"):
-
 ```bash
 git remote add hf https://huggingface.co/spaces/<your-hf-username>/fashionvision-ai
 git push hf main
